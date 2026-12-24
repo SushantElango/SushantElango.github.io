@@ -69,6 +69,7 @@ function where() {
   if (id !== place) { place = id; enter(id); }
 }
 function enter(id) {
+  if (id === 'solo' && Sound.ctx) PADS.forEach((p, i) => setTimeout(() => Sound.guitar(p[1]), 60 * i));   // tune up before the first tap
   const k = Sound.on.size, scene = {
     first: { lights: .06, dim: 0, spot: 0, beam: 1 }, band: { lights: done && k === 4 ? 1 : .06 + k * .17, dim: 0, spot: 0, beam: .4 + k * .15 },
     solo: { lights: .3, dim: .55, spot: 1, beam: .15 }, interval: { lights: .35, dim: .35, spot: 0, beam: .5 }, tour: { lights: .45, dim: .25, spot: 0, beam: .8 },
@@ -100,17 +101,18 @@ function finale() {
 }
 
 /* ---------- 4. solo ---------- */
-const PADS = [[62, 'ச', 'Sa'], [64, 'ரி', 'Ri'], [66, 'க', 'Ga'], [69, 'ப', 'Pa'], [71, 'த', 'Dha'], [74, 'ச', 'Sa'], [76, 'ரி', 'Ri'], [78, 'க', 'Ga']];
+/* guitar chords in the song's key, D major: the name, then each string's note, low to high */
+const PADS = [['D', [50, 57, 62, 66]], ['G', [43, 47, 50, 55, 59, 67]], ['A', [45, 52, 57, 61, 64]], ['Bm', [47, 54, 59, 62, 66]], ['Em', [40, 47, 52, 55, 59, 64]], ['F#m', [42, 49, 54, 57, 61, 66]], ['A7', [45, 52, 55, 61, 64]], ['Dsus4', [50, 57, 62, 67]]];
 const COL = ['#f5a623', '#ee8a3c', '#e5694a', '#ecc08f', '#f7ead0', '#a9cfae', '#69b2a6', '#c2c96a'];
 let take = [], rec = 0, recT, playT = [], recent = [], lastCheer = 0;
 function hit(i, live = true) {
   Sound.wake(); const e = $('#pads').children[i], t = performance.now(); e.classList.add('hit'); setTimeout(() => e.classList.remove('hit'), 130);
-  Sound.pluck(PADS[i][0] - 74); if (live) buzz(8); if (live && rec) take.push([t - rec, i]);
-  recent = recent.filter(x => t - x < 1700); recent.push(t); if (recent.length >= 5 && t - lastCheer > 3800) { lastCheer = t; Sound.cheer(.75, 2.2); Venue.cheer(1); Venue.set({ lights: .8 }); setTimeout(() => place === 'solo' && Venue.set({ lights: .3 }), 2600); }
+  Sound.strum(PADS[i][1]); if (live) buzz(8); if (live && rec) take.push([t - rec, i]);
+  recent = recent.filter(x => t - x < 2600); recent.push(t); if (recent.length >= 4 && t - lastCheer > 3800) { lastCheer = t; Sound.cheer(.75, 2.2); Venue.cheer(1); Venue.set({ lights: .8 }); setTimeout(() => place === 'solo' && Venue.set({ lights: .3 }), 2600); }
 }
 function buildPads() {
   const S = T.solo, say = s => $('#takemsg').textContent = s, R = $('#rec'), P = $('#playtake');
-  PADS.forEach((p, i) => { const b = el('button', '', 'pad'), s = el('span', p[1]); s.lang = 'ta'; b.style.setProperty('--c', COL[i]); b.append(s, el('small', p[2])); b.onpointerdown = () => hit(i); b.onclick = e => { if (e.detail === 0) hit(i); }; $('#pads').append(b); });
+  PADS.forEach((p, i) => { const b = el('button', '', 'pad'), s = el('span', p[0]); b.style.setProperty('--c', COL[i]); b.append(s); b.onpointerdown = () => hit(i); b.onclick = e => { if (e.detail === 0) hit(i); }; $('#pads').append(b); });
   addEventListener('keydown', e => { if (place === 'solo' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && e.key >= '1' && e.key <= '8') hit(e.key - 1); });
   const stop = () => { if (!rec) return; clearTimeout(recT); rec = 0; R.classList.remove('live'); $('span', R).textContent = S.again; P.disabled = !take.length; say(take.length ? S.got : S.silent); };
   R.onclick = () => { if (rec) return stop(); playT.forEach(clearTimeout); take = []; rec = performance.now(); R.classList.add('live'); $('span', R).textContent = S.stop; P.disabled = true; say(S.recording); recT = setTimeout(stop, 45000); };

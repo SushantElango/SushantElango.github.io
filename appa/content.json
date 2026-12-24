@@ -40,7 +40,7 @@
   "solo": {
     "title": "Your solo",
     "line": "You once wanted to be A. R. Rahman’s assistant. Tonight you have your own show, and I’m your assistant.",
-    "help": "Every pad fits the song. Play a quick run and listen to the crowd.",
+    "help": "Every chord fits the song. Strum a few and listen to the crowd.",
     "record": "Record a take", "stop": "Stop", "again": "Record a new take", "play": "Play it back",
     "recording": "Recording. Play something.",
     "got": "Got it. Your assistant approves this take.",
@@ -75,13 +75,13 @@
       { "title": "The beach", "year": "", "line": "", "src": "appa/photos/set-beach.jpg", "alt": "Appa hugging Diyaan and Sushant on a beach" },
       { "title": "All in white", "year": "", "line": "", "src": "appa/photos/set-white.jpg", "alt": "Diyaan, Sushant and Appa, all in white tops" },
       { "title": "Hachiko, Tokyo", "year": "", "line": "", "src": "appa/photos/set-hachiko.jpg", "alt": "Amma, Sushant, Diyaan and Appa at the Hachiko statue" },
-      { "title": "City lights", "year": "", "line": "", "src": "appa/photos/set-citylights.jpg", "alt": "Four people in front of a window over a city at night" },
-      { "title": "Under the trees", "year": "", "line": "", "src": "appa/photos/set-trees.jpg", "alt": "A selfie of three people on a path under the trees" },
-      { "title": "Pickleball at night", "year": "", "line": "", "src": "appa/photos/all-four.jpg", "alt": "Amma, Diyaan, Appa and Sushant on a pickleball court" },
-      { "title": "The bamboo forest", "year": "", "line": "", "src": "appa/photos/set-bamboo.jpg", "alt": "Two people on the steps in a bamboo forest", "bonus": true },
-      { "title": "The car at the mill", "year": "", "line": "", "src": "appa/photos/set-mill.jpg", "alt": "Appa with Sushant’s grandfather and uncle beside a vintage car at the mill", "bonus": true },
+      { "title": "Tokyo Tower", "year": "", "line": "", "src": "appa/photos/set-citylights.jpg", "alt": "The family by a window high over Tokyo at night" },
+      { "title": "Walk to Tirupati", "year": "", "line": "", "src": "appa/photos/set-trees.jpg", "alt": "A selfie of three on the walk to Tirupati" },
+      { "title": "Pickleball in Marari", "year": "", "line": "", "src": "appa/photos/all-four.jpg", "alt": "Amma, Diyaan, Appa and Sushant on a pickleball court in Marari" },
+      { "title": "Arashiyama bamboo forest", "year": "", "line": "", "src": "appa/photos/set-bamboo.jpg", "alt": "Two people on the steps in the Arashiyama bamboo forest", "bonus": true },
+      { "title": "Ethappa, Chikkappa and you with our Plymouth", "year": "", "line": "", "src": "appa/photos/set-mill.jpg", "alt": "Appa with Sushant’s grandfather and uncle beside the family’s Plymouth at the mill", "bonus": true },
       { "title": "Sydney", "year": "", "line": "", "src": "appa/photos/set-sydney.jpg", "alt": "Appa’s selfie at Sydney Harbour", "bonus": true },
-      { "title": "Junee", "year": "", "line": "", "src": "appa/photos/set-junee.jpg", "alt": "A man in sunglasses on a bench that reads Junee", "bonus": true }
+      { "title": "You just relaxing", "year": "", "line": "", "src": "appa/photos/set-junee.jpg", "alt": "Appa relaxing on a bench in sunglasses", "bonus": true }
     ]
   },
   "encore": {

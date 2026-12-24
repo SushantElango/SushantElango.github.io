@@ -20,7 +20,7 @@ const Sound = {
     } catch (e) { this.ctx = null; }
   },
   load() {
-    return this.ready ||= Promise.all([...IDS, 'pluck'].map(async id => {
+    return this.ready ||= Promise.all(IDS.map(async id => {
       try {
         const r = await fetch(`appa/${id}.mp3`); if (!r.ok) throw r.status;
         const data = await r.arrayBuffer(); if (!this.ctx) return;
@@ -76,9 +76,30 @@ const Sound = {
   },
   hitNoise(at, f, vol, dec, type = 'bandpass') { const n = this.nz(type, f, 1.2); n.g.setValueAtTime(vol, at); n.g.exponentialRampToValueAtTime(.0004, at + dec * 3); n.s.start(at, Math.random() * 3.5); n.s.stop(at + dec * 3 + .02); },
   clap() { if (!this.ok()) return; const t = this.ctx.currentTime; for (let i = 0; i < 16; i++) this.hitNoise(t + Math.random() * .05, 1000 + Math.random() * 900, .035, .03); },
-  pluck(semi) {
-    if (!this.ctx || !this.buf.pluck) return;
-    const s = this.ctx.createBufferSource(), g = this.ctx.createGain(); s.buffer = this.buf.pluck; s.playbackRate.value = 2 ** (semi / 12); g.gain.value = .75; s.connect(g); g.connect(this.master); s.start();
+  chords: {},
+  guitar(notes) {   // one strummed chord, string by string (a plucked-string model, so there is no file to load)
+    const key = notes.join(); if (this.chords[key]) return this.chords[key];
+    const sr = this.ctx.sampleRate, n = Math.round(sr * 2.8), b = this.ctx.createBuffer(1, n, sr), out = b.getChannelData(0);
+    notes.forEach((m, j) => {
+      const W = .35, D = sr / (440 * 2 ** ((m - 69) / 12)) - W, k = Math.floor(D), f = D - k, at = Math.round(j * .017 * sr), len = n - at;
+      const y = new Float32Array(len), burst = new Float32Array(k), loss = .001 ** (1 / (sr / D * 4.2)); let lp = 0, prev = 0, avg = 0;
+      for (let i = 0; i < k; i++) { lp += (Math.random() * 2 - 1 - lp) * .45; burst[i] = lp; avg += lp / k; }
+      const pick = Math.round(k * .18);
+      for (let i = 0; i < len; i++) {
+        const v = i > k ? y[i - k] * (1 - f) + y[i - k - 1] * f : 0, x = i < k ? burst[i] - burst[(i - pick + k) % k] : 0;
+        y[i] = x + loss * (v * (1 - W) + prev * W); prev = v; out[at + i] += y[i] * (.8 + .2 * (j === 0));
+      }
+    });
+    let top = 0; for (const v of out) top = Math.max(top, Math.abs(v));
+    const fade = sr * .4; for (let i = 0; i < n; i++) out[i] *= .8 / top * Math.min(1, (n - i) / fade);
+    return this.chords[key] = b;
+  },
+  strum(notes) {
+    if (!this.ctx) return; const c = this.ctx, t = c.currentTime;
+    if (this.ring) this.ring.gain.setTargetAtTime(0, t, .05);   // a new chord damps the last one
+    const s = c.createBufferSource(), body = c.createBiquadFilter(), top = c.createBiquadFilter(), g = this.ring = c.createGain();
+    s.buffer = this.guitar(notes); body.type = 'peaking'; body.frequency.value = 210; body.Q.value = .9; body.gain.value = 5; top.type = 'lowpass'; top.frequency.value = 5200; g.gain.value = .8;
+    s.connect(body); body.connect(top); top.connect(g); g.connect(this.master); s.start();
   },
   tone(f0, f1, len, vol = .12, type = 'triangle') {
     if (!this.ctx) return; const t = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain(); o.type = type;

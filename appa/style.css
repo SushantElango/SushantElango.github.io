@@ -95,7 +95,7 @@ main{overflow-x:clip}section{position:relative}
 #solo,#interval{padding:16vh 0 26vh;padding:16svh 0 26svh;text-align:center;min-height:100vh;min-height:100svh}
 .pads{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px;touch-action:manipulation}
 .pad{aspect-ratio:1;border-radius:10px;background:var(--c);color:#1d1205;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 5px 0 #0007,inset 0 0 0 2px #fff4;transition:transform .08s,filter .2s;user-select:none;-webkit-user-select:none}
-.pad span{font-size:clamp(26px,8vw,42px);font-weight:700;line-height:1.1}.pad small{font-size:16px}
+.pad span{font-size:clamp(20px,6.4vw,34px);font-stretch:80%;font-weight:800;line-height:1.1}
 .pad.hit{transform:translateY(4px) scale(.96);filter:brightness(1.25)}
 #rec i{width:14px;height:14px;border-radius:50%;background:var(--red)}#rec.live i{border-radius:2px}
 
