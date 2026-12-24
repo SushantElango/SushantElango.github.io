@@ -1,249 +1,95 @@
-<!doctype html>
-<html lang="en" class="no-bands" data-palette="mono">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sushant Elango</title>
-<meta name="description" content="Sushant Elango: a textile mill, a ledger, two pitches, and one thread running through all of it.">
-<meta name="theme-color" content="#f3f0e8">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://sushantelango.com/">
+<title>Appa, live. One night only.</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="One night only. Seat 1: Appa. Seat 2: Sushant.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://sushantelango.com/">
-<meta property="og:title" content="Sushant Elango">
-<meta property="og:description" content="A textile mill, a ledger, two pitches, and one thread running through all of it.">
-<meta property="og:image" content="https://sushantelango.com/assets/share.jpg">
+<meta property="og:title" content="Appa, live. One night only.">
+<meta property="og:description" content="Seat 1: Appa. Seat 2: Sushant. Just us.">
+<meta property="og:image" content="https://sushantelango.com/appa/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sushant Elango in a grey suit and a red floral tie">
+<meta property="og:url" content="https://sushantelango.com/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Cinzel:wght@400;500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Courier+Prime&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=87">
+<meta name="theme-color" content="#061a20">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23061a20'/%3E%3Cpath d='M16 3 27 28H5z' fill='%23f5a623'/%3E%3C/svg%3E">
+<link rel="preload" href="appa/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="appa/content.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="appa/style.css">
 </head>
-<body class="page-home">
+<body class="shut">
+<canvas id="venue" aria-hidden="true"></canvas>
 
-<script>/* the intro is for arriving at the top of the home page; a link to a section (Projects, Contact) goes straight there */ if (location.hash) document.documentElement.classList.add('no-intro');</script>
-<div class="intro" id="intro" aria-hidden="true">
-  <div class="intro-inner">
-    <div class="intro-word"><span style="--i:0">S</span><span style="--i:1">u</span><span style="--i:2">s</span><span style="--i:3">h</span><span style="--i:4">a</span><span style="--i:5">n</span><span style="--i:6">t</span><span style="--i:7">&nbsp;</span><span style="--i:8">E</span><span style="--i:9">l</span><span style="--i:10">a</span><span style="--i:11">n</span><span style="--i:12">g</span><span style="--i:13">o</span></div>
-    <div class="intro-line"></div>
+<div id="gate">
+  <div id="ticket" role="button" tabindex="0" aria-label="Tear the ticket to go in">
+    <div class="paper tk-main">
+      <p class="tk-sub" data-t="ticket.sub"></p>
+      <h1 class="tk-title" data-t="ticket.title"></h1>
+      <div class="tk-seats"></div>
+      <p class="tk-just" data-t="ticket.just"></p>
+    </div>
+    <div class="paper tk-stub"><span data-t="ticket.tear"></span><i class="bars" aria-hidden="true"></i></div>
   </div>
+  <p class="hint" data-t="ticket.hint"></p>
 </div>
 
+<main hidden>
+  <section id="first"><div class="sticky"><div class="lines"></div><p class="scroll"><span data-t="first.scroll"></span><i aria-hidden="true"></i></p></div></section>
 
-<a class="skip" href="#main">Skip to the content</a>
+  <section id="band">
+    <div class="bigscreen" id="screenA"><div class="pic"></div><div class="cap" aria-live="polite"><b data-t="band.title"></b><span data-t="band.help"></span></div></div>
+    <div class="spots" id="spots"></div>
+    <p class="next" hidden data-t="band.next"></p>
+  </section>
 
-<svg id="thread" aria-hidden="true"><path id="threadPath"/></svg>
+  <div id="rest" hidden>
+    <section id="solo"><div class="wrap">
+      <h2 data-t="solo.title"></h2><p class="lede" data-t="solo.line"></p>
+      <div class="pads" id="pads"></div>
+      <p class="help" data-t="solo.help"></p>
+      <div class="row"><button class="btn" id="rec"><i></i><span data-t="solo.record"></span></button><button class="btn ghost" id="playtake" disabled data-t="solo.play"></button></div>
+      <p id="takemsg" class="help" aria-live="polite"></p>
+    </div></section>
 
-<header class="nav">
-  <div class="nav-row">
-    <a class="mark" href="index.html" aria-label="Sushant Elango, home"><span>Sushant Elango</span></a>
-    <nav aria-label="Pages">
-      <a href="work.html">Work</a>
-      <a href="internships.html">Internships</a>
-      <a href="ventures.html">Ventures</a>
-      <a href="index.html#projects">Projects</a>
-      <a href="life.html">Off the clock</a>
-      <a href="credits.html">Résumé</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <section id="interval"><div class="wrap">
+      <h2 data-t="interval.title"></h2><p class="lede" data-t="interval.line"></p>
+      <div id="farce" role="img" aria-label="Two cartoon stagehands trying to carry a birthday cake across a stage"></div>
+      <div class="row"><button class="btn" id="gag"></button></div>
+    </div></section>
+
+    <section id="tour"><div class="paper poster">
+      <h2 data-t="tour.title"></h2><p class="p-line" data-t="tour.line"></p><ol id="dates"></ol>
+    </div></section>
+
+    <section id="setlist">
+      <div class="bigscreen" id="screenB"><div class="pic"></div><div class="cap" aria-live="polite"><b></b><span></span></div>
+        <div class="nav"><button id="prev" aria-label="Previous song">‹</button><button id="nextsong" aria-label="Next song">›</button></div></div>
+      <div class="paper list"><i class="tape a"></i><i class="tape b"></i><div class="ink"><h2 data-t="setlist.title"></h2><p data-t="setlist.line"></p><ol id="songs"></ol><h3 data-t="setlist.bonus"></h3><ol id="bonus"></ol></div></div>
+    </section>
+
+    <section id="encore">
+      <div class="call"><p data-t="encore.call"></p><button class="btn big" id="onemore" data-t="encore.button"></button></div>
+      <div class="letterwrap" hidden><figure></figure><article class="paper letter" tabindex="-1"></article></div>
+    </section>
+
+    <section id="stub" hidden>
+      <div class="paper nextticket"><p class="tk-sub" data-t="stub.date"></p><h2 class="tk-title" data-t="stub.title"></h2><div class="tk-seats"></div><p class="tk-just" data-t="stub.just"></p></div>
+      <div class="row"><button class="btn" id="save" data-t="stub.save"></button><button class="btn ghost" id="again" data-t="stub.again"></button></div>
+      <p class="note"><span data-t="stub.note"></span> <a href="portfolio/" data-t="stub.link"></a></p>
+    </section>
   </div>
-</header>
-
-<main id="main">
-  <!-- Hero: who he is in one line, the two points he leads with, and where to go next (rebuilt 12 Nov 2026) -->
-  <section class="hero">
-    <div class="hero-grid">
-      <div>
-        <div class="label">Business Analytics &amp; IT · Rutgers Business School · Class of 2028</div>
-        <h1>Finance and operations, learned on a <em>textile mill floor.</em></h1>
-        <p class="lede">I am Sushant. I spent eight years of school breaks at my family's textile mill in Tamil Nadu, then kept its books and built its ERP. Since then, three internships in three industries.</p>
-        <div class="hero-acts">
-          <a class="btn solid" href="#proof">See the work &darr;</a>
-          <a class="btn" href="#contact">Get in touch</a>
-          <a class="btn quiet" href="credits.html">The résumé version &rarr;</a>
-        </div>
-      </div>
-      <figure class="ph portrait real" data-slot="portrait"><img src="assets/photos/portrait-clean.jpg" alt="Sushant Elango in a grey suit and a red floral tie, in front of a red booth curtain" fetchpriority="high"></figure>
-    </div>
-
-    <div class="points reveal">
-      <div class="point">
-        <span class="big"><span data-count="8">8</span></span>
-        <div class="txt"><b>years on a textile mill floor</b><span>Every school break from age eleven, at my family's mill, founded in 1969: orders, raw material, the books and an ERP.</span></div>
-      </div>
-      <div class="point">
-        <span class="big"><span data-count="3">3</span></span>
-        <div class="txt"><b>industries, three internships</b>
-          <ul class="inds">
-            <li><em>Tech distribution</em><span>Redington</span></li>
-            <li><em>Construction materials</em><span>TanIndia</span></li>
-            <li><em>Fashion commerce</em><span>Piqit</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Where I've learned -->
-  <section class="logos" aria-label="Where I have learned">
-    <span class="label">Where I've learned</span>
-    <ul><li data-slot="logo" class="has-logo"><img src="assets/logos/rutgers-business-school.png" alt="Rutgers Business School" loading="lazy"></li><li data-slot="logo" class="has-logo"><img src="assets/logos/ssm.png" alt="SSM Processing Mills" loading="lazy"></li><li data-slot="logo" class="has-logo"><img src="assets/logos/redington.svg" alt="Redington" loading="lazy"></li><li data-slot="logo" class="has-logo"><img src="assets/logos/tanindia.png" alt="Tan Pro, TanIndia Earth Ventures" loading="lazy"></li><li data-slot="logo" class="has-logo"><img src="assets/logos/piqit.png" alt="Piqit" loading="lazy"></li><li data-slot="logo" class="has-logo"><img src="assets/logos/scarletpitch.png" alt="ScarletPitch" loading="lazy"></li><li data-slot="logo" class="has-logo"><img src="assets/logos/techstart.png" alt="TechStart 2026" loading="lazy"></li><li data-slot="logo" class="has-logo"><img src="assets/logos/first-lego-league.svg" alt="FIRST LEGO League" loading="lazy"></li></ul>
-  </section>
-
-  <!-- The proof: three chapters, each with the real demo inline, so nobody has to click away to find it -->
-  <section class="chapter proof-head" id="proof" data-anchor="left">
-    <div class="ch-head"><span class="label">The work · Three things you can try</span><span class="rule"></span></div>
-    <h2 class="reveal">Don't take my word for it. <em>Try it.</em></h2>
-    <p class="proof-lede reveal">The floor I learned on, the books I kept, and the system I built for it. Each one is live: click, hover and switch.</p>
-  </section>
-
-  <!-- 01 The floor -->
-  <section class="chapter proof" id="floor" data-anchor="right">
-    <div class="ch-head"><span class="num">01</span><span class="label">The floor · SSM Processing Mills, 2018 – 2026</span><span class="rule"></span></div>
-    <div class="cols">
-      <div class="prose reveal">
-        <h2>Eight years on a mill <em>floor.</em></h2>
-        <p>From age eleven I spent every school break at our mill, founded in 1969, learning each process from my grandfather and the people who run it.</p>
-        <p>Each year I took on more: matching orders to stock, approving raw material before production, and helping bring the plant into regulatory compliance, coordinating through the mill's line supervisors.</p>
-        <div class="stats">
-          <div class="stat"><div class="n"><span data-count="300">300</span><span class="u">+</span></div><span class="label">Workers on the floor</span></div>
-          <div class="stat"><div class="n"><span data-count="20">20</span><span class="u">+</span></div><span class="label">Production lines</span></div>
-        </div>
-        <a class="more" href="work.html">The mill, in full &rarr;</a>
-      </div>
-      <div class="card reveal">
-        <span class="label">A handloom at work · click to throw the shuttle</span>
-        <canvas id="weave" aria-label="A handloom weaving cloth with a red and zari border, one thread at a time"></canvas>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 The books -->
-  <section class="chapter proof" id="books" data-anchor="left">
-    <div class="ch-head"><span class="num">02</span><span class="label">The books · Finance &amp; Accounts, 2026</span><span class="rule"></span></div>
-    <div class="cols flip">
-      <div class="prose reveal">
-        <h2>$70K+ a week, <em>reconciled.</em></h2>
-        <p>At the mill I reconciled $70K+ a week in billing and purchases across three accounts in Tally, alongside two accounts staff, and supported month-end close.</p>
-        <p>At Piqit I reconciled weekly marketplace settlements for fashion brands, from the sticker price to what a brand is actually paid. Hover the chart to walk the chain.</p>
-        <a class="more" href="internships.html">The internships &rarr;</a>
-      </div>
-      <div class="card reveal">
-        <span class="label">How a marketplace sale becomes a payout</span>
-        <div class="wf" id="wf"></div>
-        <div class="wf-tip" id="wfTip">Every rupee between the sticker price and the payout has a reason. This is the chain I reconcile.</div>
-        <p class="fine">Illustrative numbers per 100 of MRP. Real settlement data stays private.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 The system -->
-  <section class="chapter proof" id="system" data-anchor="right">
-    <div class="ch-head"><span class="num">03</span><span class="label">The system · An ERP, built twice</span><span class="rule"></span></div>
-    <div class="cols">
-      <div class="prose reveal">
-        <h2>I built the mill an ERP. Then I <em>rebuilt it.</em></h2>
-        <p>Version one assumed an automated plant. But the mill runs on people at nearly every stage, so version two routes work through the supervisors and accounts staff who run it.</p>
-        <p>The prototype is now used to train staff, targeting a 40% cut in production cycle time. Rollout is pending. Switch between the two versions to see what changed.</p>
-        <a class="more" href="work.html#erp">How I got there &rarr;</a>
-      </div>
-      <div class="card reveal">
-        <div class="toggle" role="group" aria-label="ERP versions">
-          <button aria-pressed="false" data-draft="1">Version one</button>
-          <button aria-pressed="true" data-draft="2">Version two</button>
-        </div>
-        <svg id="drafts" viewBox="0 0 520 300" role="img" aria-label="Version one connects machines directly; version two routes work through line supervisors and accounts staff">
-          <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#3b3934"/></marker></defs>
-          <g id="draftsG"></g>
-        </svg>
-        <p class="fine">A simplified sketch of the idea, not the real schema.</p>
-        <p class="fine" id="draftNote">Version two: work routes through the people who actually run the floor.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Experience -->
-  <section class="chapter" id="experience" data-anchor="left">
-    <div class="ch-head"><span class="label">Experience · Where I have worked</span><span class="rule"></span></div>
-    <h2 class="reveal">Where I have <em>worked.</em></h2>
-    <ol class="xp">
-      <li class="reveal"><span class="when">Jul – Aug 2026 · Bengaluru</span><h3>Finance &amp; Operations Intern <span class="at">@ Piqit Platforms</span></h3><p>Reconciled weekly marketplace settlements for fashion brands including Gap and Lee Cooper, and made an AI-generated ad that leadership took into a client pitch.</p><a href="internships.html">More &rarr;</a></li>
-      <li class="reveal"><span class="when">May – Aug 2026</span><h3>Finance &amp; Accounts Assistant <span class="at">@ SSM Processing Mills</span></h3><p>Reconciled $70K+ a week in billing and purchases across three accounts in Tally, and supported month-end close.</p><a href="work.html">More &rarr;</a></li>
-      <li class="reveal"><span class="when">Jan – Mar 2026 · Remote</span><h3>Marketing &amp; Web Development Intern <span class="at">@ TanIndia Earth Ventures</span></h3><p>Built the front end of the company's first website: 200+ B2B visits and 50+ inbound leads after launch, as reported by the business.</p><a href="internships.html">More &rarr;</a></li>
-      <li class="reveal"><span class="when">Jul – Aug 2025 · Chennai</span><h3>IT Intern <span class="at">@ Redington Ltd</span></h3><p>Built 3+ dashboards on employee IT support tickets, working alone, and presented what I found to my mentor.</p><a href="internships.html">More &rarr;</a></li>
-      <li class="reveal"><span class="when">2018 – 2026 · School breaks</span><h3>Operations Supervisor <span class="at">@ SSM Processing Mills</span></h3><p>Matched orders to stock and approved raw material before production, coordinating through the line supervisors of a 300+ worker floor.</p><a href="work.html">More &rarr;</a></li>
-    </ol>
-    <p class="toolbelt reveal"><span class="label">Tools on real work</span>Excel · SQL · Tableau · Power BI · Tally · SAP (SD, MM, FICO) · Python</p>
-  </section>
-
-  <!-- Projects: the most recent first (Proximity, full width), then the four that carry a result -->
-  <section class="chapter" id="projects" data-anchor="right">
-    <div class="ch-head"><span class="label">Projects · Selected work</span><span class="rule"></span></div>
-    <h2 class="reveal">Things I have <em>built.</em></h2>
-    <div class="proj-grid two">
-      <article class="proj wide reveal">
-        <span class="label">Hackathon · HackPrinceton, Nov 2026</span>
-        <h3>Proximity</h3>
-        <div class="proj-stat"><span class="n">655</span><span class="l">real places scored across 8 areas near Rutgers</span></div>
-        <p><b class="k">What</b>Ranks neighborhoods, not listings. A renter sets a budget, a commute and the places they care about, and Proximity ranks 8 areas around New Brunswick and explains every score.</p>
-        <p><b class="k">My part</b>Co-founder in a team of two. Framed the problem, worked on the scoring logic, interviewed 5 people choosing where to live, tested the app, and pitched it to the judges alongside my teammate's live demo. Built with AI coding tools (Claude, GitHub Copilot, ChatGPT).</p>
-        <ul class="tags"><li>Python</li><li>Streamlit</li><li>Gemini API</li><li>User research</li><li>Pitching</li></ul>
-        <div class="proj-links"><a href="ventures.html#proximity">Read the story &rarr;</a><a href="https://github.com/SushantElango/proximity" target="_blank" rel="noopener">GitHub &rarr;</a><a href="https://devpost.com/software/proximity-dhovlu" target="_blank" rel="noopener">Devpost &rarr;</a></div>
-      </article>
-      <article class="proj reveal">
-        <span class="label">Startup competition · Oct 2026</span>
-        <h3>Iterum</h3>
-        <div class="proj-stat"><span class="n">7+</span><span class="l">real estate professionals asked to see a pilot</span></div>
-        <p><b class="k">What</b>An AI-powered audit concept that scans a building before demolition, flags the reusable steel, wood, brick and glass, and prices what's worth saving.</p>
-        <p><b class="k">My part</b>Led business strategy, market sizing and the TechStart 2026 pitch in a team of three.</p>
-        <ul class="tags"><li>Market sizing</li><li>Business model</li><li>Pitching</li></ul>
-        <div class="proj-links"><a href="ventures.html#iterum">Try the audit demo &rarr;</a></div>
-      </article>
-      <article class="proj reveal">
-        <span class="label">Excel capstone · Spring 2026</span>
-        <h3>EXIM Bank lending analysis</h3>
-        <div class="proj-stat"><span class="n">$8.7B</span><span class="l">of FY2025 export lending, mapped</span></div>
-        <p><b class="k">What</b>An Excel dashboard of U.S. EXIM Bank lending: 1,383 deals across 80+ industries and 160+ countries.</p>
-        <p><b class="k">My part</b>Cleaned 52,000+ rows, flagged a heavy aviation tilt and $4.6B in vaguely labeled deals, and recommended fixes for both.</p>
-        <ul class="tags"><li>Excel</li><li>PivotTables</li><li>Dashboards</li></ul>
-        <div class="proj-links"><a href="https://github.com/SushantElango/exim-bank-excel-analysis" target="_blank" rel="noopener">Workbook on GitHub &rarr;</a></div>
-      </article>
-      <article class="proj reveal">
-        <span class="label">Startup competition · Feb 2026</span>
-        <h3>RideRutgers</h3>
-        <div class="proj-stat"><span class="n">70%</span><span class="l">of surveyed students said they would drive</span></div>
-        <p><b class="k">What</b>A peer-to-peer rideshare for Rutgers students, modeled at 67% below Uber and Lyft.</p>
-        <p><b class="k">My part</b>Built the pricing model, co-designed a survey of 50+ students, and made the ScarletPitch Top 24 of 62 on our first pitch.</p>
-        <ul class="tags"><li>Pricing model</li><li>Survey research</li><li>Pitching</li></ul>
-        <div class="proj-links"><a href="ventures.html#riderutgers">Read the story &rarr;</a></div>
-      </article>
-      <article class="proj reveal">
-        <span class="label">Tableau capstone · Spring 2026</span>
-        <h3>World data dashboards</h3>
-        <div class="proj-stat"><span class="n">SQL</span><span class="l">to Tableau, end to end</span></div>
-        <p><b class="k">What</b>Tableau dashboards on a MySQL World database: where population concentrates, how life expectancy varies, and which languages reach furthest.</p>
-        <p><b class="k">My part</b>Pulled the data, built the views, and wrote each one up as a market-access insight.</p>
-        <ul class="tags"><li>Tableau</li><li>Data visualization</li><li>Insights</li></ul>
-        <div class="proj-links"><a href="https://github.com/SushantElango/world-data-tableau" target="_blank" rel="noopener">Dashboards on GitHub &rarr;</a></div>
-      </article>
-    </div>
-    <p class="fine site-note">This site: plain HTML, CSS and JavaScript. I directed the design and wrote the content, building it with AI as my coding partner. <a href="https://github.com/SushantElango/SushantElango.github.io" target="_blank" rel="noopener">Source on GitHub</a></p>
-  </section>
-
-  <section class="contact" id="contact">
-    <div class="label">The thread continues</div>
-    <h2>What should I <em>build</em> next?</h2>
-    <a class="mail" href="mailto:sushantelangoofficial@gmail.com">sushantelangoofficial@gmail.com</a>
-    <div class="links label"><a href="https://www.linkedin.com/in/sushantelango" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/SushantElango" target="_blank" rel="noopener">GitHub</a></div>
-    <svg id="knot" viewBox="0 0 64 64" aria-hidden="true" data-anchor="end"><path d="M32 4 C 32 20, 14 22, 18 34 C 22 46, 44 44, 46 32 C 48 20, 30 18, 26 30 C 22 42, 32 50, 32 60" fill="none" stroke="#c2362b" stroke-width="1.6" stroke-linecap="round"/></svg>
-  </section>
-
 </main>
-<footer class="label">© Sushant Elango · New Brunswick, NJ</footer>
 
-<script src="assets/site.js?v=87"></script>
+<dialog id="saver"><img alt=""><p data-t="stub.hold"></p><div class="row"><a class="btn" download="appa-next-concert.png" data-t="stub.save"></a><button class="btn ghost" data-t="stub.close"></button></div></dialog>
+<button id="mute" hidden aria-pressed="false" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="x" d="m16 9 6 6m0-6-6 6"/></svg></button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="marker" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter></svg>
+<noscript><p style="padding:2em">Appa, please turn JavaScript on for this one.</p></noscript>
+<script src="appa/sound.js"></script>
+<script src="appa/venue.js"></script>
+<script src="appa/farce.js"></script>
+<script src="appa/main.js"></script>
 </body>
 </html>

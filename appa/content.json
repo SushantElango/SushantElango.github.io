@@ -1,0 +1,111 @@
+{
+  "ticket": {
+    "title": "Appa, live",
+    "sub": "One night only",
+    "seats": [["Seat 1", "Appa"], ["Seat 2", "Sushant"]],
+    "just": "Just us",
+    "tear": "Tear here to go in",
+    "hint": "Turn your sound up first."
+  },
+  "first": {
+    "place": "Chennai",
+    "lines": [
+      "Our first concert together was Vidyasagar. Just us.",
+      "It was my first concert ever.",
+      "All the songs were old, so I thought it might not be that great.",
+      "I loved it.",
+      "That night, we watched the stage."
+    ],
+    "last": "Tonight, Appa, you’re on it.",
+    "scroll": "Scroll slowly",
+    "photo": null
+  },
+  "band": {
+    "title": "The stage is yours, Appa",
+    "help": "Tap a spotlight to bring on your band.",
+    "out": "Tap again to bring the track back.",
+    "loading": "The band is still tuning up.",
+    "almost": "One spotlight is still dark.",
+    "tamil": "இனிய பிறந்தநாள் வாழ்த்துகள் அப்பா",
+    "wish": "Happy birthday, Appa",
+    "next": "Your show has only just started. Keep going.",
+    "all": { "src": "appa/photos/all-four.jpg", "alt": "Amma, Diyaan, Appa and Sushant together" },
+    "players": [
+      { "id": "appa", "name": "Appa", "part": "Drums and bass", "intro": "On drums and bass, the beat everyone follows: Appa", "src": "appa/photos/light-appa.jpg", "alt": "Appa" },
+      { "id": "amma", "name": "Amma", "part": "Veena and strings", "intro": "On veena and strings: Amma", "src": "appa/photos/light-amma.jpg", "alt": "Appa and Amma" },
+      { "id": "diyaan", "name": "Diyaan", "part": "Game synth", "intro": "On game synth: Diyaan", "src": "appa/photos/light-diyaan.jpg", "alt": "Diyaan and Appa" },
+      { "id": "sushant", "name": "Sushant", "part": "Flute", "intro": "On flute, coming in from 13,500 km away: Sushant", "src": "appa/photos/light-sushant.jpg", "alt": "Sushant and Appa" }
+    ]
+  },
+  "solo": {
+    "title": "Your solo",
+    "line": "You once wanted to be A. R. Rahman’s assistant. Tonight you have your own show, and I’m your assistant.",
+    "help": "Every pad fits the song. Play a quick run and listen to the crowd.",
+    "record": "Record a take", "stop": "Stop", "again": "Record a new take", "play": "Play it back",
+    "recording": "Recording. Play something.",
+    "got": "Got it. Your assistant approves this take.",
+    "silent": "That take was silent. Try again?"
+  },
+  "interval": {
+    "title": "Interval",
+    "line": "Two stagehands. One cake. One job.",
+    "buttons": ["Send in the cake", "Keep going", "Try again", "One more try", "Nearly there"],
+    "blow": "Blow out the candles", "busy": "Oh no", "done": "Watch it again"
+  },
+  "tour": {
+    "title": "Appa World Tour",
+    "line": "Every city we go to, you find the one place we have to eat.",
+    "stamp": "Been there, ate that",
+    "dates": [
+      { "place": "Kodaikanal", "food": "Tibetan food", "year": "", "src": null },
+      { "place": "Chennai", "food": "Wow Ramen", "year": "", "src": null },
+      { "place": "Chennai", "food": "Nasi Kandar Pelita", "year": "", "src": null },
+      { "place": "Bengaluru", "food": "Koshy’s", "year": "", "src": null },
+      { "place": "Bengaluru", "food": "Fanoos", "year": "", "src": null }
+    ],
+    "last": { "place": "New Jersey", "food": "Restaurant: you’ll find it", "when": "Date: when you visit" }
+  },
+  "setlist": {
+    "title": "Setlist",
+    "line": "Appa and me, over the years",
+    "bonus": "Bonus tracks",
+    "songs": [
+      { "title": "My first birthday", "year": "", "line": "", "src": "appa/photos/set-first-birthday.jpg", "alt": "Appa, Amma and Sushant at Sushant’s first birthday" },
+      { "title": "The Minion shirts", "year": "", "line": "", "src": "appa/photos/set-minions.jpg", "alt": "Diyaan, Appa and Sushant, the boys in matching Minion shirts" },
+      { "title": "The beach", "year": "", "line": "", "src": "appa/photos/set-beach.jpg", "alt": "Appa hugging Diyaan and Sushant on a beach" },
+      { "title": "All in white", "year": "", "line": "", "src": "appa/photos/set-white.jpg", "alt": "Diyaan, Sushant and Appa, all in white tops" },
+      { "title": "Hachiko, Tokyo", "year": "", "line": "", "src": "appa/photos/set-hachiko.jpg", "alt": "Amma, Sushant, Diyaan and Appa at the Hachiko statue" },
+      { "title": "City lights", "year": "", "line": "", "src": "appa/photos/set-citylights.jpg", "alt": "Four people in front of a window over a city at night" },
+      { "title": "Under the trees", "year": "", "line": "", "src": "appa/photos/set-trees.jpg", "alt": "A selfie of three people on a path under the trees" },
+      { "title": "Pickleball at night", "year": "", "line": "", "src": "appa/photos/all-four.jpg", "alt": "Amma, Diyaan, Appa and Sushant on a pickleball court" },
+      { "title": "The bamboo forest", "year": "", "line": "", "src": "appa/photos/set-bamboo.jpg", "alt": "Two people on the steps in a bamboo forest", "bonus": true },
+      { "title": "The car at the mill", "year": "", "line": "", "src": "appa/photos/set-mill.jpg", "alt": "Appa with Sushant’s grandfather and uncle beside a vintage car at the mill", "bonus": true },
+      { "title": "Sydney", "year": "", "line": "", "src": "appa/photos/set-sydney.jpg", "alt": "Appa’s selfie at Sydney Harbour", "bonus": true },
+      { "title": "Junee", "year": "", "line": "", "src": "appa/photos/set-junee.jpg", "alt": "A man in sunglasses on a bench that reads Junee", "bonus": true }
+    ]
+  },
+  "encore": {
+    "call": "They want one more song.",
+    "button": "One more",
+    "photo": { "src": "appa/photos/letter.jpg", "alt": "Appa and Sushant" },
+    "letter": [
+      "Appa,",
+      "This is late, and I’m sorry. My exams came back to back and I couldn’t finish it in time. You deserved it on the day.",
+      "I never want to forget the Vidyasagar concert. It was my first one, and it was just us. I thought it might not be that great because all the songs were old. I loved it.",
+      "I’m far away, and I really want to be there and spend time with you. Until I can, I made you a concert of your own.",
+      "I love you. I will make you proud one day.",
+      "Happy birthday, Appa."
+    ],
+    "sign": "Sushant"
+  },
+  "stub": {
+    "title": "Next concert",
+    "seats": [["Seat 1", "Appa"], ["Seat 2", "Sushant"]],
+    "just": "Just us",
+    "date": "Date: when I’m home",
+    "save": "Save the ticket", "hold": "On a phone, you can also press and hold the ticket to save it.", "close": "Close",
+    "again": "Play the show again",
+    "note": "Sushant’s portfolio is taking a day off for his Appa’s birthday.",
+    "link": "See the portfolio"
+  }
+}
