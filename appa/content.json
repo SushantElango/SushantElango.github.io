@@ -40,7 +40,7 @@
   "solo": {
     "title": "Your solo",
     "line": "You once wanted to be A. R. Rahman’s assistant. Tonight you have your own show, and I’m your assistant.",
-    "help": "Every chord fits the song. Strum a few and listen to the crowd.",
+    "help": "The band goes quiet when you play. Strum a few and listen to the crowd.",
     "record": "Record a take", "stop": "Stop", "again": "Record a new take", "play": "Play it back",
     "recording": "Recording. Play something.",
     "got": "Got it. Your assistant approves this take.",
@@ -81,7 +81,7 @@
   "encore": {
     "call": "They want one more song.",
     "button": "One more",
-    "photo": { "src": "appa/photos/letter.jpg", "alt": "Appa and Sushant" },
+    "photo": { "src": "appa/photos/letter-river.jpg", "alt": "Appa with his arm around his son, by the water" },
     "letter": [
       "Appa,",
       "This is late, and I’m sorry. My exams came back to back and I couldn’t finish it in time. You deserved it on the day.",

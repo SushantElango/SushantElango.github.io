@@ -10,9 +10,9 @@ const Sound = {
       if (navigator.audioSession) navigator.audioSession.type = 'playback';   // iPhone: play even on silent
       const c = this.ctx = new (window.AudioContext || window.webkitAudioContext)();
       const lim = c.createDynamicsCompressor(); lim.threshold.value = -4; lim.ratio.value = 12;
-      this.master = c.createGain(); this.meter = c.createAnalyser(); this.meter.fftSize = 512; this.bins = new Uint8Array(256);
+      this.master = c.createGain(); this.music = c.createGain(); this.music.connect(this.master); this.meter = c.createAnalyser(); this.meter.fftSize = 512; this.bins = new Uint8Array(256);
       this.master.connect(lim); lim.connect(this.meter); this.meter.connect(c.destination);
-      for (const id of IDS) { const g = this.ch[id] = c.createGain(); g.gain.value = 0; g.connect(this.master); }
+      for (const id of IDS) { const g = this.ch[id] = c.createGain(); g.gain.value = 0; g.connect(this.music); }
       this.crowd = c.createGain(); this.crowd.gain.value = 0; this.crowd.connect(this.master);
       this.noise = c.createBuffer(1, c.sampleRate * 4, c.sampleRate);
       const d = this.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -47,9 +47,9 @@ const Sound = {
     if (!this.ctx) return; const t = this.ctx.currentTime;
     for (const id of IDS) this.ch[id].gain.setTargetAtTime(this.want(id) * TRIM[id], t, sec);
     this.crowd.gain.setTargetAtTime({ first: .5, band: .16, solo: .1, call: .3, letter: 0, stub: .22 }[this.mode] ?? .1, t, sec);
-    this.master.gain.setTargetAtTime(this.muted ? 0 : 1, t, .05);
+    this.music.gain.setTargetAtTime(this.muted || this.hush ? 0 : 1, t, this.hush || this.muted ? .06 : .6);   // the button mutes the music only
   },
-  setMode(m) { if (m === this.mode) return; this.mode = m; if (m === 'stub') this.start(); this.mix(m === 'letter' ? .35 : .7); clearInterval(this.clapT); if (m === 'call') { this.applause(1.6); this.clapT = setInterval(() => this.clap(), 560); } },
+  setMode(m) { if (m === this.mode) return; this.mode = m; clearTimeout(this.hushT); this.hush = false; if (m === 'stub') this.start(); this.mix(m === 'letter' ? .35 : .7); clearInterval(this.clapT); if (m === 'call') { this.applause(1.6); this.clapT = setInterval(() => this.clap(), 560); } },
   nz(type, f, q, to = this.master) {
     const s = this.ctx.createBufferSource(), b = this.ctx.createBiquadFilter(), g = this.ctx.createGain();
     s.buffer = this.noise; s.loop = true; b.type = type; b.frequency.value = f; b.Q.value = q; g.gain.value = 0;
@@ -96,9 +96,10 @@ const Sound = {
   },
   strum(notes) {
     if (!this.ctx) return; const c = this.ctx, t = c.currentTime;
+    clearTimeout(this.hushT); this.hushT = setTimeout(() => { this.hush = false; this.mix(); }, 5000); if (!this.hush) { this.hush = true; this.mix(); }   // the band stops while Appa plays
     if (this.ring) this.ring.gain.setTargetAtTime(0, t, .05);   // a new chord damps the last one
     const s = c.createBufferSource(), body = c.createBiquadFilter(), top = c.createBiquadFilter(), g = this.ring = c.createGain();
-    s.buffer = this.guitar(notes); body.type = 'peaking'; body.frequency.value = 210; body.Q.value = .9; body.gain.value = 5; top.type = 'lowpass'; top.frequency.value = 5200; g.gain.value = .8;
+    s.buffer = this.guitar(notes); body.type = 'peaking'; body.frequency.value = 210; body.Q.value = .9; body.gain.value = 5; top.type = 'lowpass'; top.frequency.value = 5200; g.gain.value = 1.15;
     s.connect(body); body.connect(top); top.connect(g); g.connect(this.master); s.start();
   },
   tone(f0, f1, len, vol = .12, type = 'triangle') {

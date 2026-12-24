@@ -101,8 +101,8 @@ function finale() {
 }
 
 /* ---------- 4. solo ---------- */
-/* guitar chords in the song's key, D major: the name, then each string's note, low to high */
-const PADS = [['D', [50, 57, 62, 66]], ['G', [43, 47, 50, 55, 59, 67]], ['A', [45, 52, 57, 61, 64]], ['Bm', [47, 54, 59, 62, 66]], ['Em', [40, 47, 52, 55, 59, 64]], ['F#m', [42, 49, 54, 57, 61, 66]], ['A7', [45, 52, 55, 61, 64]], ['Dsus4', [50, 57, 62, 67]]];
+/* guitar chords from the C major scale: the name, then each string's note, low to high */
+const PADS = [['C', [48, 52, 55, 60, 64]], ['Dm', [50, 57, 62, 65]], ['Em', [40, 47, 52, 55, 59, 64]], ['F', [41, 48, 53, 57, 60, 65]], ['G', [43, 47, 50, 55, 59, 67]], ['Am', [45, 52, 57, 60, 64]], ['Bdim', [47, 53, 59, 62]], ['G7', [43, 47, 50, 55, 59, 65]]];
 const COL = ['#f5a623', '#ee8a3c', '#e5694a', '#ecc08f', '#f7ead0', '#a9cfae', '#69b2a6', '#c2c96a'];
 let take = [], rec = 0, recT, playT = [], recent = [], lastCheer = 0;
 function hit(i, live = true) {
