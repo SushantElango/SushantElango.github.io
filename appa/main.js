@@ -101,8 +101,8 @@ function finale() {
 }
 
 /* ---------- 4. solo ---------- */
-/* guitar chords from the C major scale: the name, then each string's note, low to high */
-const PADS = [['C', [48, 52, 55, 60, 64]], ['Dm', [50, 57, 62, 65]], ['Em', [40, 47, 52, 55, 59, 64]], ['F', [41, 48, 53, 57, 60, 65]], ['G', [43, 47, 50, 55, 59, 67]], ['Am', [45, 52, 57, 60, 64]], ['Bdim', [47, 53, 59, 62]], ['G7', [43, 47, 50, 55, 59, 65]]];
+/* four guitar chords, played left to right: the name, then each string's note, low to high */
+const PADS = [['C', [48, 52, 55, 60, 64]], ['G', [43, 47, 50, 55, 59, 67]], ['Am', [45, 52, 57, 60, 64]], ['F', [41, 48, 53, 57, 60, 65]]];
 const COL = ['#f5a623', '#ee8a3c', '#e5694a', '#ecc08f', '#f7ead0', '#a9cfae', '#69b2a6', '#c2c96a'];
 let take = [], rec = 0, recT, playT = [], recent = [], lastCheer = 0;
 function hit(i, live = true) {
@@ -113,7 +113,7 @@ function hit(i, live = true) {
 function buildPads() {
   const S = T.solo, say = s => $('#takemsg').textContent = s, R = $('#rec'), P = $('#playtake');
   PADS.forEach((p, i) => { const b = el('button', '', 'pad'), s = el('span', p[0]); b.style.setProperty('--c', COL[i]); b.append(s); b.onpointerdown = () => hit(i); b.onclick = e => { if (e.detail === 0) hit(i); }; $('#pads').append(b); });
-  addEventListener('keydown', e => { if (place === 'solo' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && e.key >= '1' && e.key <= '8') hit(e.key - 1); });
+  addEventListener('keydown', e => { if (place === 'solo' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && e.key >= '1' && e.key <= '4') hit(e.key - 1); });
   const stop = () => { if (!rec) return; clearTimeout(recT); rec = 0; R.classList.remove('live'); $('span', R).textContent = S.again; P.disabled = !take.length; say(take.length ? S.got : S.silent); };
   R.onclick = () => { if (rec) return stop(); playT.forEach(clearTimeout); take = []; rec = performance.now(); R.classList.add('live'); $('span', R).textContent = S.stop; P.disabled = true; say(S.recording); recT = setTimeout(stop, 45000); };
   P.onclick = () => { playT.forEach(clearTimeout); const t0 = take[0][0]; playT = take.map(([t, i]) => setTimeout(hit, t - t0, i, false)); };

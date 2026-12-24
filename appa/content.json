@@ -40,7 +40,7 @@
   "solo": {
     "title": "Your solo",
     "line": "You once wanted to be A. R. Rahman’s assistant. Tonight you have your own show, and I’m your assistant.",
-    "help": "The band goes quiet when you play. Strum a few and listen to the crowd.",
+    "help": "Play them left to right, then go round again. The band goes quiet for you.",
     "record": "Record a take", "stop": "Stop", "again": "Record a new take", "play": "Play it back",
     "recording": "Recording. Play something.",
     "got": "Got it. Your assistant approves this take.",
@@ -73,7 +73,7 @@
       { "title": "Walk to Tirupati", "year": "", "line": "", "src": "appa/photos/set-trees.jpg", "alt": "A selfie of three on the walk to Tirupati" },
       { "title": "Pickleball in Marari", "year": "", "line": "", "src": "appa/photos/all-four.jpg", "alt": "Amma, Diyaan, Appa and Sushant on a pickleball court in Marari" },
       { "title": "Arashiyama bamboo forest", "year": "", "line": "", "src": "appa/photos/set-bamboo.jpg", "alt": "Two people on the steps in the Arashiyama bamboo forest", "bonus": true },
-      { "title": "Ethappa, Chikkappa and you with our Plymouth", "year": "", "line": "", "src": "appa/photos/set-mill.jpg", "alt": "Appa with Sushant’s grandfather and uncle beside the family’s Plymouth at the mill", "bonus": true },
+      { "title": "Ethappa, Chikkappa and You with our Plymouth", "year": "", "line": "", "src": "appa/photos/set-mill.jpg", "alt": "Appa with Sushant’s grandfather and uncle beside the family’s Plymouth at the mill", "bonus": true },
       { "title": "Sydney", "year": "", "line": "", "src": "appa/photos/set-sydney.jpg", "alt": "Appa’s selfie at Sydney Harbour", "bonus": true },
       { "title": "You just relaxing", "year": "", "line": "", "src": "appa/photos/set-junee.jpg", "alt": "Appa relaxing on a bench in sunglasses", "bonus": true }
     ]
