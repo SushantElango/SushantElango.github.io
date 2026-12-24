@@ -34,7 +34,7 @@ function build() {
     const b = el('button', '', 'spot'); b.dataset.id = p.id; b.setAttribute('aria-pressed', 'false'); b.innerHTML = `<svg viewBox="0 0 48 48" aria-hidden="true">${ICON[p.id]}</svg><i></i>`;
     b.append(el('b', p.name), el('small', p.part)); b.onclick = () => spot(p, b); $('#spots').append(b);
   }
-  buildPads(); buildTour(); buildSongs(); buildLetter(); Farce.init($('#farce')); gagLabel();
+  buildPads(); buildTour(); buildSongs(); buildLetter();
   addEventListener('scroll', where, { passive: true }); addEventListener('resize', where);
 }
 
@@ -72,7 +72,7 @@ function enter(id) {
   if (id === 'solo' && Sound.ctx) PADS.forEach((p, i) => setTimeout(() => Sound.guitar(p[1]), 60 * i));   // tune up before the first tap
   const k = Sound.on.size, scene = {
     first: { lights: .06, dim: 0, spot: 0, beam: 1 }, band: { lights: done && k === 4 ? 1 : .06 + k * .17, dim: 0, spot: 0, beam: .4 + k * .15 },
-    solo: { lights: .3, dim: .55, spot: 1, beam: .15 }, interval: { lights: .35, dim: .35, spot: 0, beam: .5 }, tour: { lights: .45, dim: .25, spot: 0, beam: .8 },
+    solo: { lights: .3, dim: .55, spot: 1, beam: .15 }, tour: { lights: .45, dim: .25, spot: 0, beam: .8 },
     setlist: { lights: .4, dim: .45, spot: 0, beam: .5 }, encore: letter ? { lights: 0, dim: .93, spot: .5, beam: 0 } : { lights: .55, dim: .55, spot: 0, beam: 0 }, stub: { lights: .4, dim: 0, spot: 0, beam: 1 }
   }[id];
   Venue.set({ ...scene, petals: id === 'band' && done && k === 4 ? 1 : 0 });
@@ -118,11 +118,6 @@ function buildPads() {
   R.onclick = () => { if (rec) return stop(); playT.forEach(clearTimeout); take = []; rec = performance.now(); R.classList.add('live'); $('span', R).textContent = S.stop; P.disabled = true; say(S.recording); recT = setTimeout(stop, 45000); };
   P.onclick = () => { playT.forEach(clearTimeout); const t0 = take[0][0]; playT = take.map(([t, i]) => setTimeout(hit, t - t0, i, false)); };
 }
-
-/* ---------- 5. interval ---------- */
-function gagLabel() { const n = Farce.step, I = T.interval; $('#gag').textContent = n < 5 ? I.buttons[n] : n === 5 ? I.blow : I.done; }
-async function gag() { if (Farce.busy) return; Sound.wake(); const b = $('#gag'); b.disabled = true; if (Farce.step < 5) b.textContent = T.interval.busy; await Farce.next(); b.disabled = false; gagLabel(); }
-$('#gag').onclick = gag; $('#farce').onclick = gag;
 
 /* ---------- 6. tour ---------- */
 function buildTour() {

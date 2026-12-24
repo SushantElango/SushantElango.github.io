@@ -41,12 +41,12 @@ const Sound = {
   toggle(id) { this.on.has(id) ? this.on.delete(id) : this.on.add(id); if (!this.playing) this.start(); this.mix(.2); },
   want(id) {
     const on = this.on.has(id) ? 1 : 0;
-    return { band: on, solo: on * .8, interval: on * .3, call: 0, letter: id === 'sushant' ? .85 : 0, stub: 1, first: 0 }[this.mode] ?? on;
+    return { band: on, solo: on * .8, call: 0, letter: id === 'sushant' ? .85 : 0, stub: 1, first: 0 }[this.mode] ?? on;
   },
   mix(sec = .5) {
     if (!this.ctx) return; const t = this.ctx.currentTime;
     for (const id of IDS) this.ch[id].gain.setTargetAtTime(this.want(id) * TRIM[id], t, sec);
-    this.crowd.gain.setTargetAtTime({ first: .5, band: .16, solo: .1, interval: .12, call: .3, letter: 0, stub: .22 }[this.mode] ?? .1, t, sec);
+    this.crowd.gain.setTargetAtTime({ first: .5, band: .16, solo: .1, call: .3, letter: 0, stub: .22 }[this.mode] ?? .1, t, sec);
     this.master.gain.setTargetAtTime(this.muted ? 0 : 1, t, .05);
   },
   setMode(m) { if (m === this.mode) return; this.mode = m; if (m === 'stub') this.start(); this.mix(m === 'letter' ? .35 : .7); clearInterval(this.clapT); if (m === 'call') { this.applause(1.6); this.clapT = setInterval(() => this.clap(), 560); } },
@@ -108,14 +108,7 @@ const Sound = {
   fx(n) {
     if (!this.ctx) return; const t = this.ctx.currentTime;
     ({ tear: () => { for (let i = 0; i < 26; i++) this.hitNoise(t + i * .013, 2600 + Math.random() * 2500, .09, .012); },
-      whump: () => { this.tone(120, 38, .35, .4, 'sine'); this.hitNoise(t, 300, .3, .09, 'lowpass'); },
-      up: () => this.tone(260, 900, .5, .06), down: () => this.tone(1100, 180, .75, .07),
-      click: () => this.hitNoise(t, 2400, .3, .012), pop: () => this.tone(500, 1200, .07, .15),
-      boing: () => { this.tone(190, 420, .12, .14); setTimeout(() => this.tone(420, 210, .3, .1), 110); },
-      splat: () => { this.hitNoise(t, 700, .35, .07, 'lowpass'); this.tone(240, 90, .16, .18); },
-      munch: () => { this.hitNoise(t, 1500, .14, .02); this.hitNoise(t + .09, 1100, .1, .02); },
-      run: () => { for (let i = 0; i < 9; i++) this.hitNoise(t + i * .085, 420, .14, .018, 'lowpass'); },
-      puff: () => this.hitNoise(t, 900, .16, .12), stamp: () => { this.hitNoise(t, 220, .4, .05, 'lowpass'); this.tone(150, 60, .1, .25, 'sine'); }
+      stamp: () => { this.hitNoise(t, 220, .4, .05, 'lowpass'); this.tone(150, 60, .1, .25, 'sine'); }
     })[n]?.();
   },
   energy() { if (!this.ctx) return 0; this.meter.getByteFrequencyData(this.bins); let s = 0; for (let i = 1; i < 24; i++) s += this.bins[i]; return this.level += (s / 23 / 255 - this.level) * .25; }

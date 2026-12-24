@@ -46,12 +46,6 @@
     "got": "Got it. Your assistant approves this take.",
     "silent": "That take was silent. Try again?"
   },
-  "interval": {
-    "title": "Interval",
-    "line": "Two stagehands. One cake. One job.",
-    "buttons": ["Send in the cake", "Keep going", "Try again", "One more try", "Nearly there"],
-    "blow": "Blow out the candles", "busy": "Oh no", "done": "Watch it again"
-  },
   "tour": {
     "title": "Appa World Tour",
     "line": "Every city we go to, you find the one place we have to eat.",
